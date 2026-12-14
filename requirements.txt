@@ -1,0 +1,9 @@
+ultralytics
+roboflow
+albumentations
+opencv-python-headless
+PyYAML
+scikit-learn
+tqdm
+matplotlib
+numpy
