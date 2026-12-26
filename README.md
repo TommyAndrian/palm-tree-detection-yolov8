@@ -1,15 +1,15 @@
-# Palm Tree Detection using YOLOv8
+# Deteksi Pohon Kelapa Sawit Menggunakan YOLOv8
 
-Object detection untuk menemukan objek pohon kelapa sawit pada citra.
+Proyek *object detection* untuk mendeteksi dan menemukan objek pohon kelapa sawit pada citra menggunakan model YOLOv8.
 
-## Project Overview
+## Gambaran Umum Proyek
 
-- Deteksi satu kategori objek: pohon sawit.
-- Pemeriksaan anotasi dan konsistensi dataset.
-- Augmentasi citra pada data train.
-- Training YOLOv8s dan evaluasi menggunakan Precision, Recall, mAP@50, dan mAP@50-95.
+- Mendeteksi satu kategori objek, yaitu pohon kelapa sawit.
+- Memeriksa anotasi dan konsistensi dataset.
+- Melakukan augmentasi citra hanya pada data training.
+- Melatih model YOLOv8s dan mengevaluasi performanya menggunakan Precision, Recall, mAP@50, dan mAP@50-95.
 
-## Tech Stack
+## Teknologi yang Digunakan
 
 - Python
 - Ultralytics YOLOv8
@@ -19,7 +19,7 @@ Object detection untuk menemukan objek pohon kelapa sawit pada citra.
 - Roboflow
 - Google Colab
 
-## Repository Structure
+## Struktur Repository
 
 ```text
 palm-tree-detection-yolov8/
@@ -33,45 +33,55 @@ palm-tree-detection-yolov8/
 
 ## Dataset
 
-Dataset is downloaded from Roboflow at runtime. The notebook requests a Roboflow API key interactively; do not commit API keys or other credentials.
+Dataset diunduh dari Roboflow saat notebook dijalankan. Notebook akan meminta API Key Roboflow secara interaktif. Pastikan API Key dan kredensial lainnya tidak dimasukkan ke dalam repository.
 
+Informasi dataset:
 - Workspace: `capstone-djnls`
 - Project: `deteksi-pohon-sawit-8tmgy`
-- Version: `5`
-- Export format: YOLOv8
+- Versi: `5`
+- Format ekspor: YOLOv8
 
-Dataset access may require permission from the dataset owner.
+**Catatan:** Akses dataset mungkin memerlukan izin dari pemilik dataset.
 
-## Training Configuration
+## Konfigurasi Pelatihan Model
 
-| Parameter | Value |
+| Parameter | Nilai |
 |---|---:|
 | Model | `yolov8s.pt` |
 | Epochs | 45 |
-| Batch size | 16 |
-| Image size | 640 |
-| Random seed | 42 |
-| Train/validation split | 80% / 20% of original training images |
+| Batch Size | 16 |
+| Image Size | 640 |
+| Random Seed | 42 |
+| Pembagian Train/Validation | 80% / 20% dari data training asli |
 
-## Methodology Note
+## Metodologi
 
-The notebook separates the original training images into train and validation subsets **before augmentation**. Augmentation is applied only to the training subset to reduce the risk of data leakage.
+Notebook membagi gambar asli ke dalam subset training dan validation sebelum proses augmentasi dilakukan. Augmentasi hanya diterapkan pada subset training untuk mengurangi risiko *data leakage*.
 
-This is a cleaned and reproducible workflow based on the supplied notebook. Run the notebook from top to bottom to generate new metrics. Previously displayed metrics from the source notebook should not be attributed to this revised pipeline unless the experiment is rerun.
+Notebook ini merupakan alur kerja yang telah dirapikan dan disusun agar eksperimen dapat direproduksi berdasarkan notebook sumber yang diberikan.
 
-## How to Run
+Jalankan notebook dari awal hingga akhir untuk menghasilkan metrik evaluasi terbaru. Metrik yang ditampilkan pada notebook sumber sebelumnya tidak boleh dianggap sebagai hasil dari alur kerja yang telah diperbarui sebelum eksperimen dijalankan kembali.
 
-1. Open `notebooks/palm-tree-detection-yolov8.ipynb` in Google Colab.
-2. Select a runtime (GPU recommended).
-3. Run the installation and setup cells.
-4. Enter your own Roboflow API key when prompted.
-5. Run the remaining cells in order.
-6. Upload sample test images in the inference section.
+## Cara Menjalankan Proyek
 
-## Results
+1. Buka file `notebooks/palm-tree-detection-yolov8.ipynb` melalui Google Colab.
+2. Pilih runtime yang tersedia (disarankan menggunakan GPU).
+3. Jalankan sel instalasi dan konfigurasi.
+4. Masukkan API Key Roboflow milik sendiri ketika diminta.
+5. Jalankan seluruh sel berikutnya secara berurutan.
+6. Unggah gambar uji pada bagian inferensi untuk mencoba deteksi pohon kelapa sawit.
 
-Place selected result images, plots, and evaluation summaries in the `results/` directory after rerunning the experiment. Do not upload the full dataset or large model weights unless you have a clear reason and have checked file-size and licensing constraints.
+## Hasil dan Evaluasi
 
-## Author
+Simpan hasil eksperimen yang telah dijalankan ulang ke dalam direktori `results/`, seperti:
 
-Tommy Andrian
+- Gambar hasil deteksi pohon kelapa sawit.
+- Confusion matrix.
+- Grafik hasil pelatihan model.
+- Ringkasan metrik evaluasi.
+
+Hindari mengunggah seluruh dataset atau file bobot model berukuran besar tanpa alasan yang jelas. Pastikan juga ukuran file dan ketentuan lisensinya telah diperiksa.
+
+## Penulis
+
+**Tommy Andrian**
